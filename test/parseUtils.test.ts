@@ -1,4 +1,4 @@
-import { parseAmountToMinorUnits } from '../src/parseUtils';
+import { exportAmountToString, parseAmountToMinorUnits } from '../src/parseUtils';
 
 // TODO: Continue adding some testing for currencies that have a precision of NOT 2
 describe('parseAmountToMinorUnits', () => {
@@ -12,6 +12,17 @@ describe('parseAmountToMinorUnits', () => {
   // Fix the precision by currency with the lib/currencies.ts 
   test('converts JPY amount to minor units', () => {
     expect(parseAmountToMinorUnits(100000, 'JPY')).toBe(100000);
+  });
+
+  // Minor units as published in ISO 4217 List One
+  test.each([
+    ['CLP', 150000, 150000, '150000'],
+    ['BYN', 120.55, 12055, '120.55'],
+    ['CVE', 1250.5, 125050, '1250.50'],
+    ['UYW', 1.2345, 12345, '1.2345'],
+  ])('uses the ISO 4217 minor units of %s', (currency, amount, minorUnits, text) => {
+    expect(parseAmountToMinorUnits(amount, currency)).toBe(minorUnits);
+    expect(exportAmountToString(minorUnits, currency)).toBe(text);
   });
 
   test('handles string input for amount', () => {

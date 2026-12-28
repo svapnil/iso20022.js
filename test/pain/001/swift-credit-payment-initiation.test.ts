@@ -53,6 +53,18 @@ describe('SWIFTCreditPaymentInitiation', () => {
     },
   } as SWIFTCreditPaymentInstruction;
 
+  test.each([
+    ['CLP', '150000'],
+    ['BYN', '1500.00'],
+  ])('should write a %s amount with its ISO 4217 minor units', (currency, expected) => {
+    const payment = iso20022.createSWIFTCreditPaymentInitiation({
+      paymentInstructions: [{ ...instruction1, amount: 150000, currency }],
+    });
+    expect(payment.serialize()).toContain(
+      `<InstdAmt Ccy="${currency}">${expected}</InstdAmt>`,
+    );
+  });
+
   beforeEach(() => {
       iso20022 = new ISO20022({
         initiatingParty: {

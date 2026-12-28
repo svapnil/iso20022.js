@@ -9,10 +9,10 @@ export function getCurrencyPrecision(currency: string): number {
     case 'TND': // Tunisian Dinar
       return 3;
     case 'CLF': // Unidad de Fomento (Chile)
+    case 'UYW': // Unidad Previsional (Uruguay)
       return 4;
     case 'BIF': // Burundian Franc
-    case 'BYN': // Belarusian Ruble
-    case 'CVE': // Cape Verdean Escudo
+    case 'CLP': // Chilean Peso
     case 'DJF': // Djiboutian Franc
     case 'GNF': // Guinean Franc
     case 'ISK': // Icelandic Krona
